@@ -1,0 +1,17 @@
+# =====================================================================
+#  storage/ – SUNUCUYA ÖZEL DOSYALAR
+# ---------------------------------------------------------------------
+#  Zamanlanmış görevlerin ürettiği yedekler burada durur. Bu dosyalar
+#  kullanıcı verisi içerir; tarayıcıdan doğrudan indirilebilmeleri
+#  ciddi bir sızıntı olurdu.
+#
+#  Nginx kullanıyorsanız:
+#      location ^~ /storage/ { deny all; }
+# =====================================================================
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

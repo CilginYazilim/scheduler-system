@@ -1,0 +1,17 @@
+# =====================================================================
+#  bin/ – KOMUT SATIRI BETİKLERİ
+# ---------------------------------------------------------------------
+#  Buradaki dosyalar yalnızca CLI'dan (php bin/....php) çalıştırılmak
+#  içindir. Betiklerin başında ayrıca "PHP_SAPI === 'cli'" kontrolü
+#  vardır; bu .htaccess ikinci savunma hattıdır.
+#
+#  Nginx kullanıyorsanız:
+#      location ^~ /bin/ { deny all; }
+# =====================================================================
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

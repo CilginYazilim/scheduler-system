@@ -1,0 +1,167 @@
+/* ==================================================================
+ *  Zamanlanmış Görev (Scheduler) Sistemi – PROJEYE ÖZEL STİLLER
+ *  cilginyazilim.com
+ * ================================================================== */
+
+/* --- Kurulum / uyarı notu --- */
+.cy-setup-note {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    padding: .85rem 1rem;
+    border: 1px solid var(--cy-warning, #f59e0b);
+    border-radius: var(--cy-radius-sm);
+    background: var(--cy-warning-soft, rgba(245, 158, 11, .12));
+    font-size: .875rem;
+    line-height: 1.6;
+}
+
+.cy-setup-note .cy-icon { color: var(--cy-warning, #f59e0b); flex: none; margin-top: .15rem; }
+.cy-setup-note code { overflow-wrap: anywhere; }
+
+/* --- Kod blokları --- */
+.cy-code {
+    display: block;
+    padding: .75rem .85rem;
+    margin: 0;
+    border-radius: var(--cy-radius-sm);
+    background: var(--cy-surface-soft);
+    font-size: .8125rem;
+    line-height: 1.6;
+    white-space: pre;
+
+    /* Cron şeması ve komutlar kırılmamalı; dar ekranda kaydırılır. */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Cron ifadesi düzenleme --- */
+.cy-cron-form {
+    display: flex;
+    gap: .35rem;
+    align-items: center;
+    margin: 0;
+}
+
+.cy-cron-input {
+    width: 11rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .8125rem;
+}
+
+/* İfadenin insan diline çevrilmiş hâli. Yanlış kurulmuş bir
+   zamanlamayı gözle yakalamayı kolaylaştırır. */
+.cy-cron-human {
+    display: block;
+    margin-top: .25rem;
+    font-size: .75rem;
+    color: var(--cy-text-muted);
+}
+
+.cy-run-meta { font-size: .72rem; color: var(--cy-text-muted); margin-top: .15rem; }
+
+/* --- Görev çıktısı ---
+   <details> ile açılıp kapanır; JavaScript gerekmez. */
+.cy-output { margin-top: .3rem; }
+
+.cy-output summary {
+    font-size: .75rem;
+    color: var(--cy-primary);
+    cursor: pointer;
+    list-style: none;
+}
+
+.cy-output summary::-webkit-details-marker { display: none; }
+.cy-output summary::before { content: '▸ '; }
+.cy-output[open] summary::before { content: '▾ '; }
+
+.cy-output pre {
+    margin: .4rem 0 0;
+    padding: .6rem .7rem;
+    border-radius: var(--cy-radius-sm);
+    background: var(--cy-surface-soft);
+    font-size: .75rem;
+    line-height: 1.55;
+    max-height: 14rem;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* Uzun tek satırlık çıktılar da kırılsın; yatay kaydırma
+       tablonun içinde okunmaz oluyor. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* --- Mobil --- */
+@media (max-width: 767.98px) {
+    .cy-cron-form { flex-wrap: wrap; }
+    .cy-cron-input { width: 100%; }
+    .cy-cron-form .cy-btn { width: 100%; justify-content: center; }
+    .cy-actions .cy-btn { flex: 1; justify-content: center; }
+}
+
+/* Kart başlığındaki ikincil eylem sağa yaslanır. */
+.cy-card__head form,
+.cy-card__head > a.cy-btn { margin-left: auto; }
+
+/* ---------------------------------------------------------------------
+ *  "HATA" DURUM ROZETİ
+ * ---------------------------------------------------------------------
+ *  Marka CSS'i (cilginyazilim.css) yalnızca is-active (yeşil) ve
+ *  is-passive (gri) varyantlarını tanımlar. Başarısız bir çalışmayı
+ *  "pasif" griyle göstermek, onu "kapalı" gibi okutuyordu; oysa hata
+ *  dikkat isteyen bir durumdur.
+ *
+ *  Marka CSS'i projeler arası ORTAKTIR ve değiştirilmez; bu yüzden
+ *  varyant burada tanımlanıyor.
+ *
+ *  Renk TEK BAŞINA anlam taşımaz: rozetin metni de "Hata" yazar, yani
+ *  kırmızıyı ayırt edemeyen bir ziyaretçi de durumu okuyabilir.
+ * ------------------------------------------------------------------ */
+.cy-status.is-danger {
+    color: var(--cy-danger);
+    background: var(--cy-danger-soft);
+}
+
+/* ---------------------------------------------------------------------
+ *  DAR EKRANDA GÖREV TABLOSU
+ * ---------------------------------------------------------------------
+ *  Yukarıdaki 767px kuralı ".cy-cron-input { width: 100% }" diyor.
+ *  Bu, sayfanın üstündeki serbest cron formu için doğrudur; ama AYNI
+ *  sınıf tablo hücresinde de kullanılıyor ve orada tam tersi etki
+ *  yapıyordu: alan hücreyi şişirip satırı gereksiz yere genişletiyor,
+ *  "İşlem" sütununu tablonun kaydırma alanında çok uzağa itiyordu.
+ *
+ *  Çözüm, kuralı tablo içinde geri almak: cron ifadesi en fazla 18
+ *  karakterdir ("30 9-17/2 * * 1-5"), 8rem fazlasıyla yeter.
+ *
+ *  NOT: tablo dar ekranda hâlâ KENDİ kapsayıcısında yatay kayar
+ *  (.cy-table-wrap { overflow-x: auto }). Kayan şey sayfa değil,
+ *  tablodur; sayfa gövdesinde yatay kaydırma yoktur. Bu, projedeki
+ *  bütün geniş tablolarda kullanılan desendir. Buradaki kurallar
+ *  kaydırma mesafesini kısaltır, kaydırmayı tümüyle ortadan
+ *  kaldırmaz.
+ *
+ *  Eylem düğmeleri de yan yana yerine ALT ALTA diziliyor; böylece
+ *  sütun darlaşıyor ve dokunma hedefleri 32px'in altına inmiyor.
+ * ------------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+    /* Tablo içindeki cron alanı, sayfa üstündeki formdan farklı davranır. */
+    .cy-table .cy-cron-input { width: 8rem; }
+    .cy-table .cy-cron-form .cy-btn { width: auto; }
+
+    /* Eylemler alt alta: sütun daralır, düğmeler ekranda kalır. */
+    .cy-table .cy-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .35rem;
+    }
+    .cy-table .cy-actions .cy-btn { flex: none; white-space: nowrap; }
+}
+
+/* 480px altında görev açıklaması gizlenir: satırı üç katına çıkarıyor
+   ve görev ADI zaten ne yaptığını söylüyor. Bilgi kaybolmuyor, geniş
+   ekranda ve çalışma geçmişinde duruyor. */
+@media (max-width: 480px) {
+    .cy-task-desc { display: none; }
+}
