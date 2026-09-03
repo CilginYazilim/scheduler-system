@@ -133,21 +133,41 @@ Bu proje, **[Çılgın Yazılım Kütüphanesi](https://cilginyazilim.com/kutuph
 
 ## Ekran Görüntüleri
 
-| Giriş | Kontrol Paneli |
-|---|---|
-| <img src="docs/screenshots/01-giris.png" width="420" alt="Giriş ekranı"> | <img src="docs/screenshots/02-kontrol-paneli.png" width="420" alt="Kontrol paneli"> |
+### Zamanlanmış görevler
 
-| Zamanlanmış Görevler | Çalışma Geçmişi |
-|---|---|
-| <img src="docs/screenshots/03-gorevler.png" width="420" alt="Görev listesi"> | <img src="docs/screenshots/04-calisma-gecmisi.png" width="420" alt="Çalışma geçmişi"> |
+Cron ifadesi satırın içinde düzenlenir; altında ifadenin insan dilindeki karşılığı ("Her 15 dakikada bir") anında yazar. **Sıradaki** sütunu gerçek bir tarihtir — yanlış kurulmuş bir görev, aylar sonra değil o an belli olur. Son durum hücresi görevin toplam çalışma ve hata sayısını taşır; altta cron sözdizimi kartı alanları ve sık kullanılan ifadeleri gösterir.
 
-<div align="center">
-<img src="docs/screenshots/05-koyu-tema.png" width="720" alt="Koyu tema">
-<br><sub>Koyu tema</sub>
-<br><br>
-<img src="docs/screenshots/06-mobil.png" width="300" alt="Mobil görünüm">
-<br><sub>390px genişlikte mobil görünüm</sub>
-</div>
+![Zamanlanmış görevler: yerinde düzenlenen cron ifadesi, sıradaki çalışma ve son durum](docs/screenshots/03-gorevler.png)
+
+### Çalışma geçmişi
+
+Her çalışma; durumu, **milisaniye cinsinden süresi** ve zamanıyla kaydedilir. "çıktıyı göster" satırı görevin bastığı her şeyi açar — ayrı bir günlük API'si yoktur, çıktı `ob_start()` ile yakalanır.
+
+![Çalışma geçmişi: başarılı ve hatalı çalışmalar, süreleri ve açılabilir çıktıları](docs/screenshots/04-calisma-gecmisi.png)
+
+### Kontrol paneli
+
+Sunucuya yazılacak **tek** cron satırı burada, kopyalanmaya hazır durur. Sayaç şeridi zamanlayıcının nabzını verir: kaç görev etkin, son 24 saatte kaç çalışma oldu, kaçı hata verdi.
+
+![Kontrol paneli: sayaç şeridi ve sunucuya yazılacak tek cron satırı](docs/screenshots/02-kontrol-paneli.png)
+
+### Giriş ekranı
+
+Demo hesapları tek tıkla doldurulur. Giriş denemeleri hız sınırına tabidir; art arda başarısız denemeden sonra hesap geçici olarak kilitlenir.
+
+![Giriş ekranı: demo hesapları tek tıkla doldurulur](docs/screenshots/01-giris.png)
+
+### Koyu tema
+
+Tema tarayıcıda değil **kullanıcı hesabında** saklanır; başka bir cihazdan girdiğinizde de aynı gelir.
+
+![Koyu tema görünümü](docs/screenshots/05-koyu-tema.png)
+
+### Mobil görünüm
+
+390px genişlikte alt navigasyon devreye girer. Sayfa gövdesinde yatay kaydırma yoktur; geniş tablolar yalnızca kendi kapsayıcılarında kayar.
+
+<img src="docs/screenshots/06-mobil.png" alt="390px genişlikte mobil görünüm" width="360">
 
 ---
 

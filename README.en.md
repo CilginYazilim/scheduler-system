@@ -133,21 +133,41 @@ This project is one of the documented, production-ready examples published in th
 
 ## Screenshots
 
-| Login | Dashboard |
-|---|---|
-| <img src="docs/screenshots/01-giris.png" width="420" alt="Login screen"> | <img src="docs/screenshots/02-kontrol-paneli.png" width="420" alt="Dashboard"> |
+### Scheduled tasks
 
-| Scheduled Tasks | Run History |
-|---|---|
-| <img src="docs/screenshots/03-gorevler.png" width="420" alt="Task list"> | <img src="docs/screenshots/04-calisma-gecmisi.png" width="420" alt="Run history"> |
+The cron expression is edited in place, with its plain-language meaning ("Every 15 minutes") appearing underneath as you type. **Next run** is a real date — a misconfigured task shows itself right away instead of months later. The status cell carries each task's total run and failure counts; the cron syntax card below lists the fields and the most common expressions.
 
-<div align="center">
-<img src="docs/screenshots/05-koyu-tema.png" width="720" alt="Dark theme">
-<br><sub>Dark theme</sub>
-<br><br>
-<img src="docs/screenshots/06-mobil.png" width="300" alt="Mobile view">
-<br><sub>Mobile view at 390px</sub>
-</div>
+![Scheduled tasks: in-place cron editing, next run and last status](docs/screenshots/03-gorevler.png)
+
+### Run history
+
+Every run is stored with its status, **duration in milliseconds** and timestamp. "show output" expands everything the task printed — there is no separate logging API; output is captured with `ob_start()`.
+
+![Run history: successful and failed runs with durations and expandable output](docs/screenshots/04-calisma-gecmisi.png)
+
+### Dashboard
+
+The **single** cron line you add to the server sits here, ready to copy. The counter strip gives the scheduler's pulse: how many tasks are active, how many runs happened in the last 24 hours, how many of them failed.
+
+![Dashboard: counter strip and the single cron line for the server](docs/screenshots/02-kontrol-paneli.png)
+
+### Login screen
+
+Demo accounts fill in with one click. Login attempts are rate limited; after repeated failures the account is locked temporarily.
+
+![Login screen with one-click demo accounts](docs/screenshots/01-giris.png)
+
+### Dark theme
+
+The theme is stored on the **user account**, not in the browser, so it follows you to another device.
+
+![Dark theme](docs/screenshots/05-koyu-tema.png)
+
+### Mobile view
+
+At 390px the bottom navigation takes over. The page body never scrolls horizontally; wide tables scroll inside their own container only.
+
+<img src="docs/screenshots/06-mobil.png" alt="Mobile view at 390px" width="360">
 
 ---
 

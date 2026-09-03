@@ -27,6 +27,13 @@ kurallarına uyar.
 
 ### Değiştirildi
 
+- **Ekran Görüntüleri bölümü yeniden yazıldı.** Görseller iki sütunlu bir
+  markdown tablosunun hücrelerinde duruyordu; kütüphane vitrini README'yi
+  makale olarak bastığında bu tablo satırları düz metne dönüşüyor ve sayfada
+  `| Giriş | Kontrol Paneli |` `|---|---|` diye kırık satırlar görünüyordu.
+  Her ekran görüntüsü artık kendi alt başlığı, bir açıklama paragrafı ve tam
+  genişlikte tek bir görselle veriliyor — hem GitHub'da hem vitrinde düzgün
+  görünüyor. (Aynı kalıp `audit-log` örneğinde kullanılıyor.)
 - Depo adı `PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi`
   yerine **`scheduler-system`** oldu; klon, ZIP, issue ve canlı demo
   adresleri buna göre güncellendi. GitHub eski adresi yenisine yönlendirir,
