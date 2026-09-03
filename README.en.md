@@ -16,7 +16,7 @@
 
 [🇹🇷 Türkçe](README.md) · **🇬🇧 English**
 
-[**▶ Live Demo**](https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/) · [Code Library](https://cilginyazilim.com/kutuphane/php-scheduler-cron) · [cilginyazilim.com](https://cilginyazilim.com)
+[**▶ Live Demo**](https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/) · [Code Library](https://cilginyazilim.com/kutuphane/php-scheduler-cron) · [cilginyazilim.com](https://cilginyazilim.com)
 
 </div>
 
@@ -28,13 +28,13 @@
 
 **No setup, no sign-up, no download — try it in your browser in 3 seconds.**
 
-<a href="https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/"><img src="https://img.shields.io/badge/OPEN_LIVE_DEMO-0b5cb5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=061321" alt="Open Live Demo" height="42"></a>
+<a href="https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/"><img src="https://img.shields.io/badge/OPEN_LIVE_DEMO-0b5cb5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=061321" alt="Open Live Demo" height="42"></a>
 <a href="https://cilginyazilim.com/kutuphane/php-scheduler-cron"><img src="https://img.shields.io/badge/BROWSE_SOURCE-0ea5e9?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=061321" alt="Browse Source" height="42"></a>
-<a href="https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/DOWNLOAD_ZIP-16a34a?style=for-the-badge&logo=github&logoColor=white&labelColor=061321" alt="Download ZIP" height="42"></a>
+<a href="https://github.com/CilginYazilim/scheduler-system/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/DOWNLOAD_ZIP-16a34a?style=for-the-badge&logo=github&logoColor=white&labelColor=061321" alt="Download ZIP" height="42"></a>
 
 <br><br>
 
-<a href="https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/" title="Click to open the live demo">
+<a href="https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/" title="Click to open the live demo">
   <img src="docs/screenshots/03-gorevler.png" alt="Scheduled tasks live demo preview" width="860">
 </a>
 
@@ -443,8 +443,8 @@ VALUES
 ### Steps
 
 ```bash
-git clone https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi.git
-cd PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi
+git clone https://github.com/CilginYazilim/scheduler-system.git
+cd scheduler-system
 
 mysql -u root -p < database.sql
 cp .env.example .env        # Windows: copy .env.example .env
@@ -503,7 +503,7 @@ scheduler-system/
 │   │   └── BackupTask.php     Example: CSV backup, keep the newest 5
 │   │
 │   ├── Http/Controllers/      Auth · Dashboard · Schedule · User
-│   ├── Repositories/          TaskRepository · UserRepository · ActivityRepository
+│   ├── Repositories/          ScheduleRepository · UserRepository · ActivityRepository
 │   └── Support/helpers.php
 │
 ├── storage/                   Backup and report output (closed to the web)
@@ -700,7 +700,7 @@ If something must run more often than that, it isn't a "scheduled task" but a co
 
 ## Contributing
 
-Open an [issue](https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi/issues) for bug reports and suggestions.
+Open an [issue](https://github.com/CilginYazilim/scheduler-system/issues) for bug reports and suggestions.
 
 ## License
 

@@ -16,7 +16,7 @@
 
 **🇹🇷 Türkçe** · [🇬🇧 English](README.en.md)
 
-[**▶ Canlı Demo**](https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/) · [Kaynak Kütüphanesi](https://cilginyazilim.com/kutuphane/php-scheduler-cron) · [cilginyazilim.com](https://cilginyazilim.com)
+[**▶ Canlı Demo**](https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/) · [Kaynak Kütüphanesi](https://cilginyazilim.com/kutuphane/php-scheduler-cron) · [cilginyazilim.com](https://cilginyazilim.com)
 
 </div>
 
@@ -28,13 +28,13 @@
 
 **Kurulum yok, kayıt yok, indirme yok — tarayıcınızdan 3 saniyede deneyin.**
 
-<a href="https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/"><img src="https://img.shields.io/badge/CANLI_DEMOYU_A%C3%87-0b5cb5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=061321" alt="Canlı Demoyu Aç" height="42"></a>
+<a href="https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/"><img src="https://img.shields.io/badge/CANLI_DEMOYU_A%C3%87-0b5cb5?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=061321" alt="Canlı Demoyu Aç" height="42"></a>
 <a href="https://cilginyazilim.com/kutuphane/php-scheduler-cron"><img src="https://img.shields.io/badge/KAYNAK_KODU_%C4%B0NCELE-0ea5e9?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=061321" alt="Kaynak Kodu İncele" height="42"></a>
-<a href="https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/ZIP_%C4%B0ND%C4%B0R-16a34a?style=for-the-badge&logo=github&logoColor=white&labelColor=061321" alt="ZIP İndir" height="42"></a>
+<a href="https://github.com/CilginYazilim/scheduler-system/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/ZIP_%C4%B0ND%C4%B0R-16a34a?style=for-the-badge&logo=github&logoColor=white&labelColor=061321" alt="ZIP İndir" height="42"></a>
 
 <br><br>
 
-<a href="https://cilginyazilim.com/kutuphane/uygulama/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi-main/" title="Canlı demoyu açmak için tıklayın">
+<a href="https://cilginyazilim.com/kutuphane/uygulama/scheduler-system/" title="Canlı demoyu açmak için tıklayın">
   <img src="docs/screenshots/03-gorevler.png" alt="Zamanlanmış görevler canlı demo önizlemesi" width="860">
 </a>
 
@@ -443,8 +443,8 @@ VALUES
 ### Adımlar
 
 ```bash
-git clone https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi.git
-cd PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi
+git clone https://github.com/CilginYazilim/scheduler-system.git
+cd scheduler-system
 
 mysql -u root -p < database.sql
 cp .env.example .env        # Windows: copy .env.example .env
@@ -503,7 +503,7 @@ scheduler-system/
 │   │   └── BackupTask.php     Örnek: CSV yedeği al, en yeni 5'i sakla
 │   │
 │   ├── Http/Controllers/      Auth · Dashboard · Schedule · User
-│   ├── Repositories/          TaskRepository · UserRepository · ActivityRepository
+│   ├── Repositories/          ScheduleRepository · UserRepository · ActivityRepository
 │   └── Support/helpers.php
 │
 ├── storage/                   Yedek ve rapor çıktıları (web'e kapalı)
@@ -700,7 +700,7 @@ Daha sık çalışması gereken bir iş varsa o bir "zamanlanmış görev" deği
 
 ## Katkı
 
-Hata bildirimi ve öneriler için [issue açabilirsiniz](https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi/issues).
+Hata bildirimi ve öneriler için [issue açabilirsiniz](https://github.com/CilginYazilim/scheduler-system/issues).
 
 ## Lisans
 

@@ -6,6 +6,55 @@ kurallarına uyar.
 
 ---
 
+## [1.1.0] — 2026-09-04
+
+### Eklendi
+
+- Kullanıcılar sayfasında filtreler **"Uygula"ya basmadan** çalışır:
+  açılır listeler anında, arama kutusu 450 ms beklemeyle (her tuş
+  vuruşunda istek gitmesin diye). Sayfa yenilendikten sonra imleç arama
+  kutusunun sonuna geri konur. Ajax **kullanılmadı**: filtre ve sayfa
+  numarası adres çubuğunda taşındığı için bağlantı paylaşılabiliyor, geri
+  tuşu çalışıyor ve yenilenince aynı sonuç geliyor. JavaScript kapalıysa
+  "Uygula" düğmesi görünür kalır ve form normal gönderilir — hiçbir işlev
+  kaybolmaz.
+- `.gitattributes`: satır sonları depoda her zaman LF olarak saklanır,
+  ikili dosyalar (PNG) işaretlendi, Bootstrap ve jQuery `linguist-vendored`
+  ile GitHub dil çubuğundan çıkarıldı. Bu dosya olmadan satır sonu
+  davranışı her katkıcının `core.autocrlf` ayarına kalıyor ve tek bir
+  boşluk değişmediği hâlde "dosyanın tamamı değişti" diyen commit'ler
+  çıkıyordu.
+
+### Değiştirildi
+
+- Depo adı `PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi`
+  yerine **`scheduler-system`** oldu; klon, ZIP, issue ve canlı demo
+  adresleri buna göre güncellendi. GitHub eski adresi yenisine yönlendirir,
+  eski bağlantılar kırılmaz.
+
+### Kaldırıldı
+
+- `views/errors/403.php` — ortak panel iskeletinden taşınmıştı ama bu
+  projede rol tabanlı kısıt yok; hiçbir kod yolu bu görünümü basmıyordu.
+  Yetkisiz istek girişe yönlendirilir, CSRF hatası panele döner.
+- `config/config.php` içindeki `'locale' => 'tr_TR'` anahtarı. Hiçbir
+  yerden okunmuyordu; tarih biçimlendirmesi `human_date()` ile elle yapılıyor.
+
+### Güvenlik
+
+- `.env.example` artık `APP_DEBUG=true` **ile gelmiyor**; satır yorumda.
+  Dosyayı olduğu gibi kopyalayıp canlıya çıkan biri, açık bir hata yığınıyla
+  dosya yollarını, tablo adlarını ve sorgularını sızdırıyordu. Satır yokken
+  kararı `Env::isLocalHost()` verir: yerelde açık, gerçek bir alan adında
+  kapalı. Yerelde elle açmak gerekmiyor.
+
+### Düzeltildi
+
+- README'lerin "Dosya Yapısı" bölümü `TaskRepository` diyordu; sınıfın
+  gerçek adı `ScheduleRepository`.
+
+---
+
 ## [1.0.0] — 2026-09-03
 
 İlk yayın. Zamanlanmış Görevler (Scheduler), Çılgın Yazılım Kaynak Kütüphanesi'nde yayınlandı.
@@ -57,4 +106,5 @@ kurallarına uyar.
 - "Son İşlemler" listesi `id DESC` ile sıralanıyordu; başlık zamana işaret
   ettiği hâlde sıra tarihle uyuşmuyordu. Artık `created_at DESC, id DESC`
 
-[1.0.0]: https://github.com/CilginYazilim/PHP-MySQL-Zamanlanmis-Gorevler-Cron-Kilit-Calisma-Gecmisi/releases/tag/v1.0.0
+[1.1.0]: https://github.com/CilginYazilim/scheduler-system/releases/tag/v1.1.0
+[1.0.0]: https://github.com/CilginYazilim/scheduler-system/releases/tag/v1.0.0

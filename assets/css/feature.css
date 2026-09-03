@@ -165,3 +165,13 @@
 @media (max-width: 480px) {
     .cy-task-desc { display: none; }
 }
+
+/* ==================================================================
+ *  CANLI FİLTRE (Kullanıcılar sayfası)
+ * ------------------------------------------------------------------
+ *  Filtreler "Uygula"ya basmadan çalışıyor; düğme JavaScript
+ *  çalışıyorken işlevsiz kalıyor ve yer kaplıyor. Sınıf JS tarafından
+ *  eklenir: JS kapalıysa düğme görünür kalır ve form normal şekilde
+ *  gönderilir — hiçbir işlev kaybolmaz.
+ * ================================================================== */
+form.cy-toolbar.is-live button[type="submit"] { display: none; }
